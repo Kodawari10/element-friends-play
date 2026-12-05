@@ -1525,3 +1525,31 @@ html[data-theme="night"] .blanket-chip.on { box-shadow: inset 0 0 0 2px #ff9fcf;
   .blanket-btn { left: 8px; top: 118px; padding: 6px 12px 6px 8px; font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { .blanket-btn.fresh { animation: none; } }
+
+/* 🎈 Balloon pop */
+.balloon-btn { position: absolute; right: 12px; bottom: 12px; z-index: 6; display: flex; align-items: center; gap: 5px; min-height: 44px; padding: 6px 14px 6px 10px; border: 3px solid #ffb3c8; border-radius: 99px; background: linear-gradient(180deg, #fff8fb, #ffe4ee); color: #c2456e; font: inherit; font-weight: 800; font-size: 15px; box-shadow: var(--shadow); cursor: pointer; }
+.balloon-btn:hover { transform: translateY(-1px); }
+.balloon-btn:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
+.balloon-btn.on { background: linear-gradient(180deg, #fffbe6, #fff0b8); border-color: #ffd36e; color: #8a5a00; }
+.balloon { position: absolute; left: 0; top: 0; z-index: 7; width: 48px; height: 96px; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; --lift: calc(var(--piece) * .5 + 2px); transform: translate(-50%, calc(-100% - var(--lift))); touch-action: manipulation; }
+.balloon:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; border-radius: 24px; }
+.balloon-ball { position: absolute; left: 4px; top: 0; width: 40px; height: 48px; border-radius: 50% 50% 48% 48% / 55% 55% 45% 45%; background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.75) 0 12%, transparent 13%), var(--bc, #ff7a9c); box-shadow: inset -5px -6px 0 rgba(0,0,0,.08), 0 3px 6px rgba(0,0,0,.12); animation: balloonBob 2.4s ease-in-out infinite; }
+.balloon-ball::after { content: ''; position: absolute; left: 50%; bottom: -6px; width: 0; height: 0; transform: translateX(-50%); border: 5px solid transparent; border-bottom: 7px solid var(--bc, #ff7a9c); border-top: 0; }
+.balloon-string { position: absolute; left: 23px; top: 54px; width: 2px; height: 42px; background: repeating-linear-gradient(180deg, #b8a6c8 0 4px, transparent 4px 6px); border-radius: 2px; }
+.balloon.rise { animation: balloonRise .55s cubic-bezier(.3, 1.5, .5, 1) both; }
+.balloon.popped { cursor: default; }
+.balloon-count { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); font-weight: 900; font-size: 26px; color: #c2456e; text-shadow: 0 2px 0 #fff, 0 0 8px #fff; animation: balloonCount .75s ease-out both; white-space: nowrap; }
+.balloon.away { animation: balloonAway .9s ease-in both; pointer-events: none; }
+.piece.lifted:not(.pop):not(.poof):not(.swirl):not(.wiggle):not(.dragging) { animation: liftUp 2.4s ease-in-out infinite; }
+@keyframes balloonBob { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-5px) rotate(3deg); } }
+@keyframes balloonRise { from { opacity: 0; transform: translate(-50%, calc(-100% - var(--lift) + 30px)) scale(.4); } to { opacity: 1; transform: translate(-50%, calc(-100% - var(--lift))) scale(1); } }
+@keyframes balloonCount { 0% { opacity: 0; transform: translateX(-50%) scale(.4); } 30% { opacity: 1; transform: translateX(-50%) scale(1.25); } 100% { opacity: 0; transform: translate(-50%, -24px) scale(1); } }
+@keyframes balloonAway { from { transform: translate(-50%, calc(-100% - var(--lift))); } to { opacity: 0; transform: translate(-50%, calc(-260% - var(--lift))); } }
+@keyframes liftUp { 0%, 100% { transform: translate(-50%, -50%); } 50% { transform: translate(-50%, calc(-50% - 4px)); } }
+html.calm .balloon.rise, html.calm .balloon-ball, html.calm .piece.lifted, html.calm .balloon.away { animation: none; }
+html.calm .balloon-count { animation: fadein .25s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .balloon.rise, .balloon-ball, .piece.lifted, .balloon.away { animation: none; } .balloon-count { animation: none; } }
+@media (max-width: 480px) { .balloon-btn { right: 8px; bottom: 8px; padding: 6px 11px 6px 9px; font-size: 14px; } .balloon { width: 44px; height: 88px; } .balloon-ball { left: 4px; width: 36px; height: 44px; } .balloon-string { left: 21px; top: 50px; height: 38px; } }
+html[data-theme="night"] .balloon-btn { background: linear-gradient(180deg, #4a2a3c, #3a2030); border-color: #e08aa8; color: #ffd0e0; }
+html[data-theme="night"] .balloon-btn.on { background: linear-gradient(180deg, #4a3a1c, #3a2a14); border-color: #ffd36e; color: #ffe39a; }
+html[data-theme="night"] .balloon-count { color: #ffd0e0; text-shadow: 0 2px 0 #3a2040, 0 0 8px #3a2040; }
