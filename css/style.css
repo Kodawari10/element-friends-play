@@ -1553,3 +1553,26 @@ html.calm .balloon-count { animation: fadein .25s ease-out both; }
 html[data-theme="night"] .balloon-btn { background: linear-gradient(180deg, #4a2a3c, #3a2030); border-color: #e08aa8; color: #ffd0e0; }
 html[data-theme="night"] .balloon-btn.on { background: linear-gradient(180deg, #4a3a1c, #3a2a14); border-color: #ffd36e; color: #ffe39a; }
 html[data-theme="night"] .balloon-count { color: #ffd0e0; text-shadow: 0 2px 0 #3a2040, 0 0 8px #3a2040; }
+
+/* 🎶 Echo song */
+.echo-btn { position: absolute; left: 12px; bottom: 12px; z-index: 6; display: flex; align-items: center; gap: 5px; min-height: 44px; padding: 6px 14px 6px 10px; border: 3px solid #9fdcc4; border-radius: 99px; background: linear-gradient(180deg, #f5fffb, #def7ec); color: #2f8a66; font: inherit; font-weight: 800; font-size: 15px; box-shadow: var(--shadow); cursor: pointer; }
+.echo-btn:hover { transform: translateY(-1px); }
+.echo-btn:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
+.echo-btn.on { border-color: #ffd36e; background: linear-gradient(180deg, #fffbea, #fff0c2); color: #a8701a; }
+.echo-ring { position: absolute; left: 0; top: 0; z-index: 7; width: calc(var(--piece) + 18px); height: calc(var(--piece) + 18px); min-width: 48px; min-height: 48px; margin: 0; padding: 0; transform: translate(-50%, -50%); border: 4px dashed var(--ec, #ff9ec4); border-radius: 50%; background: radial-gradient(circle, transparent 55%, color-mix(in srgb, var(--ec, #ff9ec4) 22%, transparent) 70%); cursor: pointer; touch-action: manipulation; transition: box-shadow .15s; }
+.echo-ring:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
+.echo-sym { position: absolute; right: -6px; top: -10px; width: 28px; height: 28px; border-radius: 50%; background: var(--ec, #ff9ec4); color: #fff; font-weight: 900; font-size: 18px; line-height: 28px; text-align: center; box-shadow: 0 2px 0 rgba(0,0,0,.12); text-shadow: 0 1px 0 rgba(0,0,0,.15); }
+.echo-ring.sing { border-style: solid; background: radial-gradient(circle, color-mix(in srgb, var(--ec) 35%, transparent) 0 60%, color-mix(in srgb, var(--ec) 55%, transparent) 72%, transparent 74%); box-shadow: 0 0 0 6px color-mix(in srgb, var(--ec) 45%, transparent), 0 0 22px var(--ec); animation: echoSing .45s cubic-bezier(.3, 1.6, .5, 1); }
+.echo-ring.sing .echo-sym { animation: echoNote .45s ease-out; }
+.echo-ring.oops { animation: echoOops .4s ease-in-out; }
+.echo-ring.cheer { border-style: solid; animation: echoCheer .6s cubic-bezier(.3, 1.6, .5, 1) 2; }
+.board.echo-listen .echo-ring { cursor: wait; }
+@keyframes echoSing { 0% { transform: translate(-50%, -50%) scale(.9); } 50% { transform: translate(-50%, -50%) scale(1.14); } 100% { transform: translate(-50%, -50%) scale(1); } }
+@keyframes echoNote { 0% { transform: translateY(0) scale(1); } 50% { transform: translateY(-10px) scale(1.3) rotate(-10deg); } 100% { transform: translateY(0) scale(1); } }
+@keyframes echoOops { 0%, 100% { transform: translate(-50%, -50%); } 25% { transform: translate(calc(-50% - 5px), -50%); } 75% { transform: translate(calc(-50% + 5px), -50%); } }
+@keyframes echoCheer { 0%, 100% { transform: translate(-50%, -50%) scale(1); } 50% { transform: translate(-50%, -50%) scale(1.18) rotate(6deg); } }
+html.calm .echo-ring.sing, html.calm .echo-ring.sing .echo-sym, html.calm .echo-ring.oops, html.calm .echo-ring.cheer { animation: none; }
+@media (prefers-reduced-motion: reduce) { .echo-ring.sing, .echo-ring.sing .echo-sym, .echo-ring.oops, .echo-ring.cheer { animation: none; } }
+@media (max-width: 480px) { .echo-btn { left: 8px; bottom: 8px; padding: 6px 11px 6px 9px; font-size: 14px; } }
+html[data-theme="night"] .echo-btn { background: linear-gradient(180deg, #1f3e34, #183028); border-color: #6fcfa8; color: #bff5dd; }
+html[data-theme="night"] .echo-btn.on { background: linear-gradient(180deg, #4a3a1c, #3a2a14); border-color: #ffd36e; color: #ffe39a; }

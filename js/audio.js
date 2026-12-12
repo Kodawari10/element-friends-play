@@ -39,6 +39,10 @@
     flip() { tone(N(81), 0, 0.06, 'sine', 0.16, N(86)); tone(N(88), 0.05, 0.08, 'triangle', 0.12); },
     party() { [72, 76, 79, 76, 81, 79, 84].forEach((n, i) => tone(N(n), i * 0.11, 0.12, 'triangle', 0.28)); [60, 67, 60, 67].forEach((n, i) => tone(N(n), i * 0.22, 0.1, 'sine', 0.22)); tone(N(96), 0.8, 0.3, 'sine', 0.14, N(100)); },
     shiny() { [96, 100, 103, 108].forEach((n, i) => tone(N(n), i * 0.06, 0.16, 'sine', 0.18)); tone(N(103), 0.3, 0.35, 'triangle', 0.1, N(108)); },
+    echo0() { tone(N(72), 0, 0.32, 'triangle', 0.36); tone(N(84), 0, 0.2, 'sine', 0.1); },
+    echo1() { tone(N(76), 0, 0.32, 'triangle', 0.36); tone(N(88), 0, 0.2, 'sine', 0.1); },
+    echo2() { tone(N(79), 0, 0.32, 'triangle', 0.36); tone(N(91), 0, 0.2, 'sine', 0.1); },
+    echo3() { tone(N(84), 0, 0.32, 'triangle', 0.36); tone(N(96), 0, 0.2, 'sine', 0.1); },
     tidy() { [84, 79, 76, 72].forEach((n, i) => tone(N(n), i * 0.045, 0.07, 'sine', 0.2)); [76, 81, 88].forEach((n, i) => tone(N(n), 0.32 + i * 0.07, 0.12, 'triangle', 0.22)); }
   };
   // Each friend has its own little voice: the timbre follows its shape, the pitch is picked from its id.
