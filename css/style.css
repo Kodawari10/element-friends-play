@@ -1576,3 +1576,37 @@ html.calm .echo-ring.sing, html.calm .echo-ring.sing .echo-sym, html.calm .echo-
 @media (max-width: 480px) { .echo-btn { left: 8px; bottom: 8px; padding: 6px 11px 6px 9px; font-size: 14px; } }
 html[data-theme="night"] .echo-btn { background: linear-gradient(180deg, #1f3e34, #183028); border-color: #6fcfa8; color: #bff5dd; }
 html[data-theme="night"] .echo-btn.on { background: linear-gradient(180deg, #4a3a1c, #3a2a14); border-color: #ffd36e; color: #ffe39a; }
+/* 🧭 Which way? left / right / up / down game */
+.ww-btn { position: absolute; left: 12px; bottom: 64px; z-index: 6; display: flex; align-items: center; gap: 5px; min-height: 44px; padding: 6px 14px 6px 10px; border: 3px solid #b9c8ff; border-radius: 99px; background: linear-gradient(180deg, #f8faff, #e4ebff); color: #4a62c4; font: inherit; font-weight: 800; font-size: 15px; box-shadow: var(--shadow); cursor: pointer; }
+.ww-btn:hover { transform: translateY(-1px); }
+.ww-btn:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
+.ww-btn.on { border-color: #ffd36e; background: linear-gradient(180deg, #fffbea, #fff0c2); color: #a8701a; }
+.ww-card { position: absolute; left: 50%; top: 12px; z-index: 8; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; max-width: calc(100% - 24px); padding: 8px 16px 8px 12px; border: 3px solid #b9c8ff; border-radius: 22px; background: #fff; color: #3b4f9e; font-weight: 900; font-size: 18px; box-shadow: var(--shadow); pointer-events: none; text-align: left; }
+.ww-card[hidden] { display: none; }
+.ww-card .ww-arrow { font-size: 30px; line-height: 1; }
+.ww-card .ww-q { min-width: 0; }
+.ww-card .ww-jp { font-size: 14px; font-weight: 800; color: #8a7bd0; background: #f1edff; border-radius: 99px; padding: 2px 8px; white-space: nowrap; }
+.ww-card.pop { animation: wwPop .4s cubic-bezier(.3, 1.6, .5, 1); }
+.ww-ring { position: absolute; left: 0; top: 0; z-index: 7; width: calc(var(--piece) + 16px); height: calc(var(--piece) + 16px); min-width: 48px; min-height: 48px; margin: 0; padding: 0; transform: translate(-50%, -50%); border: 4px dotted #9fb2ff; border-radius: 50%; background: rgba(159, 178, 255, .12); cursor: pointer; touch-action: manipulation; }
+.ww-ring:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
+.ww-ring.yes { border: 4px solid #ffc93c; background: rgba(255, 220, 110, .3); box-shadow: 0 0 0 6px rgba(255, 211, 110, .45), 0 0 22px #ffd36e; animation: wwYes .5s cubic-bezier(.3, 1.6, .5, 1); }
+.ww-ring.yes::after { content: '⭐'; position: absolute; left: 50%; top: -22px; transform: translateX(-50%); font-size: 26px; }
+.ww-ring.no { animation: echoOops .4s ease-in-out; }
+.ww-hint { position: absolute; z-index: 7; font-size: 44px; line-height: 1; pointer-events: none; filter: drop-shadow(0 2px 0 #fff); }
+.ww-hint[data-dir="left"] { left: 10px; top: 50%; transform: translateY(-50%); animation: wwNudgeX 1s ease-in-out infinite; --nx: -8px; }
+.ww-hint[data-dir="right"] { right: 10px; top: 50%; transform: translateY(-50%); animation: wwNudgeX 1s ease-in-out infinite; --nx: 8px; }
+.ww-hint[data-dir="up"] { left: 50%; top: 64px; transform: translateX(-50%); animation: wwNudgeY 1s ease-in-out infinite; --ny: -8px; }
+.ww-hint[data-dir="down"] { left: 50%; bottom: 10px; transform: translateX(-50%); animation: wwNudgeY 1s ease-in-out infinite; --ny: 8px; }
+@keyframes wwPop { from { transform: translateX(-50%) scale(.6); opacity: 0; } to { transform: translateX(-50%) scale(1); opacity: 1; } }
+@keyframes wwYes { 0% { transform: translate(-50%, -50%) scale(.8); } 60% { transform: translate(-50%, -50%) scale(1.15); } 100% { transform: translate(-50%, -50%) scale(1); } }
+@keyframes wwNudgeX { 0%, 100% { translate: 0 0; } 50% { translate: var(--nx) 0; } }
+@keyframes wwNudgeY { 0%, 100% { translate: 0 0; } 50% { translate: 0 var(--ny); } }
+html.calm .ww-card.pop, html.calm .ww-ring.yes, html.calm .ww-ring.no, html.calm .ww-hint { animation: none; }
+@media (prefers-reduced-motion: reduce) { .ww-card.pop, .ww-ring.yes, .ww-ring.no, .ww-hint { animation: none; } }
+@media (max-width: 480px) { .ww-btn { left: 8px; bottom: 58px; padding: 6px 11px 6px 9px; font-size: 14px; } .ww-card { top: 8px; left: 8px; right: 8px; transform: none; max-width: none; justify-content: center; font-size: 17px; padding: 8px 12px; } .ww-card.pop { animation-name: wwPopM; } .ww-card .ww-arrow { font-size: 28px; } }
+@keyframes wwPopM { from { transform: scale(.7); opacity: 0; } to { transform: none; opacity: 1; } }
+html[data-theme="night"] .ww-btn { background: linear-gradient(180deg, #2a3358, #1f2746); border-color: #8ea2ff; color: #dfe5ff; }
+html[data-theme="night"] .ww-btn.on { background: linear-gradient(180deg, #4a3a1c, #3a2a14); border-color: #ffd36e; color: #ffe39a; }
+html[data-theme="night"] .ww-card { background: #232a4a; border-color: #8ea2ff; color: #e6eaff; }
+html[data-theme="night"] .ww-card .ww-jp { background: #3a3566; color: #d6ccff; }
+html[data-theme="night"] .ww-ring { border-color: #a8b8ff; background: rgba(168, 184, 255, .14); }
