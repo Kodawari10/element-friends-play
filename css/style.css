@@ -1644,3 +1644,12 @@ html[data-theme="night"] .ww-ring { border-color: #a8b8ff; background: rgba(168,
 /* very short playfields (phones held sideways): the right column gets out of Balloons' way */
 .board.compact.short .balloon-btn { right: 58px; }
 .board.compact.short .tidy-btn:not([hidden]) + .photo-btn:not([hidden]) + .seek-btn { top: 8px; right: 58px; }
+
+/* ✨ Sparkle trail: rainbow stars and hearts behind a dragged friend (decorative) */
+.trail-layer { position: absolute; inset: 0; pointer-events: none; z-index: 40; overflow: hidden; border-radius: inherit; }
+.trail-spark { position: absolute; left: 0; top: 0; font-size: var(--sz, 16px); line-height: 1; font-weight: 900; pointer-events: none; transform: translate(-50%, -50%); text-shadow: 0 0 2px #fff, 0 0 2px #fff, 0 0 8px currentColor; filter: drop-shadow(0 1px 1px rgba(122, 76, 140, .4)); animation: trailTwinkle 1s ease-out forwards; will-change: transform, opacity; }
+@keyframes trailTwinkle { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.3) rotate(0deg); } 14% { opacity: 1; transform: translate(-50%, -50%) scale(1.2) rotate(15deg); } 60% { opacity: 1; transform: translate(calc(-50% + var(--dx, 0px) * .5), calc(-50% + 8px)) scale(1) rotate(40deg); } 100% { opacity: 0; transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + 22px)) scale(.5) rotate(70deg); } }
+.trail-spark.still, html.calm .trail-spark { animation: trailFade .63s ease-out forwards; }
+@keyframes trailFade { 0%, 50% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .trail-spark { animation: trailFade .63s ease-out forwards; } }
+html[data-theme="night"] .trail-spark { text-shadow: 0 0 6px currentColor, 0 0 2px rgba(255,255,255,.6); }
