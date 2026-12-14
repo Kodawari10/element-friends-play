@@ -1610,3 +1610,37 @@ html[data-theme="night"] .ww-btn.on { background: linear-gradient(180deg, #4a3a1
 html[data-theme="night"] .ww-card { background: #232a4a; border-color: #8ea2ff; color: #e6eaff; }
 html[data-theme="night"] .ww-card .ww-jp { background: #3a3566; color: #d6ccff; }
 html[data-theme="night"] .ww-ring { border-color: #a8b8ff; background: rgba(168, 184, 255, .14); }
+
+/* ---- 📱 Roomy playfield: small or sideways phones get round icon buttons that never overlap (js/compact.js) ---- */
+.board.compact .tidy-lbl, .board.compact .mail-lbl, .board.compact .blanket-lbl,
+.board.compact .balloon-btn:not(.on) .balloon-lbl, .board.compact .echo-btn:not(.on) .echo-lbl, .board.compact .ww-btn:not(.on) .ww-lbl,
+.board.compact .daily .dq-txt, .board.compact .daily .dq-streak {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+.board.compact .tidy-btn, .board.compact .photo-btn, .board.compact .seek-btn, .board.compact .mail-btn, .board.compact .blanket-btn,
+.board.compact .balloon-btn:not(.on), .board.compact .echo-btn:not(.on), .board.compact .ww-btn:not(.on) {
+  justify-content: center; gap: 0; width: 44px; min-width: 44px; height: 44px; min-height: 44px; padding: 0; font-size: 20px; line-height: 1;
+}
+.board.compact .balloon-btn.on, .board.compact .echo-btn.on, .board.compact .ww-btn.on { z-index: 9; min-height: 44px; }
+.board.compact .daily { top: 8px; left: 8px; gap: 0; padding: 3px; max-width: none; }
+.board.compact .daily .dq-art { width: 38px; height: 38px; }
+.board.compact .daily .dq-check { position: absolute; right: -4px; bottom: -4px; width: 18px; height: 18px; font-size: 11px; box-shadow: 0 0 0 2px #fff; }
+/* left: Today's friend, then Letter + Note side by side; Echo + Which way? side by side at the bottom */
+.board.compact .mail-btn { left: 8px; top: 62px; position: absolute; }
+.board.compact .blanket-btn { left: 58px; top: 62px; position: absolute; }
+.board.compact .mail-btn .mail-dot, .board.compact .blanket-btn .blanket-dot { position: absolute; top: -2px; right: -2px; }
+.board.compact .echo-btn { left: 8px; bottom: 8px; }
+.board.compact .ww-btn { left: 58px; bottom: 8px; }
+.board.compact .echo-btn.on ~ .ww-btn:not(.on), .board.compact .ww-btn.on { left: 8px; bottom: 58px; }
+/* right: Tidy, Photo, Hide and seek stacked 50px apart; Balloons in the corner */
+.board.compact .tidy-btn { right: 8px; top: 8px; }
+.board.compact .photo-btn { right: 8px; top: 58px; }
+.board.compact .tidy-btn[hidden] + .photo-btn { top: 8px; }
+.board.compact .seek-btn { right: 8px; top: 8px; min-height: 44px; }
+.board.compact .tidy-btn:not([hidden]) + .photo-btn[hidden] + .seek-btn,
+.board.compact .tidy-btn[hidden] + .photo-btn:not([hidden]) + .seek-btn { top: 58px; }
+.board.compact .tidy-btn:not([hidden]) + .photo-btn:not([hidden]) + .seek-btn { top: 108px; }
+.board.compact .balloon-btn { right: 8px; bottom: 8px; }
+/* very short playfields (phones held sideways): the right column gets out of Balloons' way */
+.board.compact.short .balloon-btn { right: 58px; }
+.board.compact.short .tidy-btn:not([hidden]) + .photo-btn:not([hidden]) + .seek-btn { top: 8px; right: 58px; }
