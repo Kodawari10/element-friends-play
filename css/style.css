@@ -1653,3 +1653,8 @@ html[data-theme="night"] .ww-ring { border-color: #a8b8ff; background: rgba(168,
 @keyframes trailFade { 0%, 50% { opacity: 1; } 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .trail-spark { animation: trailFade .63s ease-out forwards; } }
 html[data-theme="night"] .trail-spark { text-shadow: 0 0 6px currentColor, 0 0 2px rgba(255,255,255,.6); }
+/* 💡 Real-world facts on friend cards */
+.detail-fact { margin: 6px auto 8px; max-width: 34em; padding: 8px 12px; border-radius: 14px; background: #fff6d9; border: 2px dashed #ffd98a; color: #6b4a2e; font-size: .92rem; line-height: 1.4; text-align: left; }
+.detail-fact .fact-tag { display: inline-block; margin-right: 4px; padding: 1px 8px; border-radius: 999px; background: #ffe7a3; color: #8a5a12; font-weight: 800; font-size: .78rem; vertical-align: 1px; }
+html[data-theme="night"] .detail-fact { background: #3d3456; border-color: #7a6aa8; color: #f1e9ff; }
+html[data-theme="night"] .detail-fact .fact-tag { background: #6a4a8f; color: #fff3c4; }
