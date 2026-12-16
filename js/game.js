@@ -956,6 +956,15 @@
     // Friend hops 🐾: known ingredients and "helped make" friends are tappable and open that friend's card
     const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const mini = x => found.has(x) ? `<button type="button" class="mini hop" data-hop="${x}" title="${esc(D.byId[x].name)}" aria-label="Open ${esc(D.byId[x].name)}">${ART.render(D.byId[x])}</button>` : '<div class="q" aria-hidden="true">?</div>';
+    // 🔀 Ways to make: friends with more than one recipe say how many ways there are and how many you know
+    { const pairs = [...new Set(D.recipes.filter(r => r[2] === id).map(([a, b]) => [a, b].sort().join('+')))];
+      if (!e.base && pairs.length > 1) {
+        const knownN = pairs.filter(k => k.split('+').every(x => found.has(x))).length;
+        const w = document.createElement('p'); w.className = 'ways-pill' + (knownN === pairs.length ? ' all' : ''); w.dataset.ways = pairs.length; w.dataset.known = knownN;
+        const txt = knownN === pairs.length ? `You know all ${pairs.length} ways to make ${e.name}!` : knownN ? `${pairs.length} ways to make ${e.name}! You know ${knownN} of them.` : `${pairs.length} ways to make ${e.name}! Can you find them?`;
+        w.innerHTML = `<span aria-hidden="true">🔀</span> ${esc(txt)}${knownN === pairs.length ? ' <span aria-hidden="true">🎉</span>' : ''}`;
+        box.appendChild(w);
+      } }
     D.recipes.filter(r => r[2] === id).slice(0, 5).forEach(([a, b]) => {
       const row = document.createElement('div'); row.className = 'recipe-row';
       const known = found.has(a) && found.has(b);

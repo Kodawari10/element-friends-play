@@ -185,6 +185,10 @@ body.drag-board .drawer.over .trash { background: #ffc9da; }
 .hop-art { width: 32px; height: 32px; display: inline-block; }
 .hop-art svg { width: 100%; height: 100%; }
 .hop-hiding { margin: 6px 0 0; font-weight: 700; }
+.ways-pill { margin: 0 auto 6px; width: fit-content; max-width: 100%; padding: 4px 12px; border-radius: 999px; background: linear-gradient(135deg, #ffe3f1, #e6f0ff); color: #6b4a8a; font-weight: 800; font-size: .9em; text-align: center; box-shadow: 0 2px 0 rgba(160, 120, 200, .18); }
+.ways-pill.all { background: linear-gradient(135deg, #fff3c4, #ffe0ef); color: #8a5a00; }
+html[data-theme="night"] .ways-pill { background: linear-gradient(135deg, #4a3566, #34406a); color: #f3e8ff; }
+html[data-theme="night"] .ways-pill.all { background: linear-gradient(135deg, #5c4a22, #5a3350); color: #fff3cf; }
 html[data-theme="night"] .hop-chip { background: #32274e; border-color: #5a4580; }
 html[data-theme="night"] .hop-chip:hover { background: #3d2f5c; }
 html.calm .hop-chip, html.calm .recipe-row .mini.hop { transition: none; transform: none !important; }
