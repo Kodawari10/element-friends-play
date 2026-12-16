@@ -1662,3 +1662,36 @@ html[data-theme="night"] .trail-spark { text-shadow: 0 0 6px currentColor, 0 0 2
 .detail-fact .fact-tag { display: inline-block; margin-right: 4px; padding: 1px 8px; border-radius: 999px; background: #ffe7a3; color: #8a5a12; font-weight: 800; font-size: .78rem; vertical-align: 1px; }
 html[data-theme="night"] .detail-fact { background: #3d3456; border-color: #7a6aa8; color: #f1e9ff; }
 html[data-theme="night"] .detail-fact .fact-tag { background: #6a4a8f; color: #fff3c4; }
+
+/* ---- 🔢 Count them! (js/count.js) ---- */
+.count-btn { display: inline-flex; align-items: center; gap: 5px; padding: 7px 13px 7px 10px; min-height: 40px; border-radius: 99px; background: linear-gradient(180deg, #f3fbff, #d9f1ff); color: #2a6f9c; box-shadow: 0 3px 0 #a9d8f2, inset 0 0 0 2px #bfe6fb; font-weight: 800; font-size: 15px; }
+.count-sheet { text-align: center; position: relative; }
+.count-stars { font-size: 22px; letter-spacing: 3px; margin: 2px 0 6px; color: #f2b632; }
+.count-q { font-weight: 800; font-size: 19px; margin: 4px 0 8px; }
+.count-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 4px; min-height: 84px; padding: 8px; border-radius: 18px; background: linear-gradient(180deg, #fff6fb, #ffeef7); }
+.count-friend { position: relative; display: inline-block; width: 64px; height: 64px; }
+.count-friend .ef-svg { width: 100%; height: 100%; }
+.count-badge { position: absolute; top: -6px; right: -2px; min-width: 22px; height: 22px; padding: 0 4px; border-radius: 99px; background: #ffd36e; color: #6b4300; font-size: 13px; line-height: 22px; opacity: 0; transform: scale(.4); transition: opacity .2s, transform .2s; }
+.count-friend.lit .count-badge { opacity: 1; transform: scale(1); }
+.count-friend.lit { animation: countHop .4s ease-out; }
+.count-friend.happy { animation: countHop .5s ease-out; }
+@keyframes countHop { 0% { transform: translateY(0); } 40% { transform: translateY(-8px); } 100% { transform: translateY(0); } }
+.count-choices { display: flex; justify-content: center; gap: 12px; margin: 12px 0 6px; }
+.count-choice { min-width: 64px; min-height: 56px; font-size: 26px; font-weight: 900; border-radius: 18px; background: linear-gradient(180deg, #fff, #f1e8ff); color: #6a3fb0; box-shadow: 0 4px 0 #d3c1f3, inset 0 0 0 2px #e2d5fa; }
+.count-choice.right { background: linear-gradient(180deg, #f1fff4, #d4f7dd); color: #237a43; box-shadow: 0 4px 0 #9fdfb1, inset 0 0 0 2px #aee8bf; }
+.count-choice.wrong { opacity: .55; text-decoration: line-through; }
+.count-choice:disabled { cursor: default; }
+.count-fb { min-height: 28px; font-weight: 800; margin: 6px 0; }
+.count-fb.good { color: #237a43; }
+.count-fb.again { color: #b8641a; }
+.count-jp { font-size: 20px; margin-left: 4px; }
+.count-next { min-height: 44px; }
+@media (max-width: 380px) { .count-friend { width: 52px; height: 52px; } .count-lbl { display: none; } }
+html.calm .count-friend, html.calm .count-friend.lit, html.calm .count-friend.happy { animation: none; }
+@media (prefers-reduced-motion: reduce) { .count-friend, .count-friend.lit, .count-friend.happy { animation: none; } }
+html[data-theme="night"] .count-btn { background: linear-gradient(180deg, #23384a, #1b2c3c); color: #bfe6fb; box-shadow: 0 3px 0 #10202e, inset 0 0 0 2px #3d6a8a; }
+html[data-theme="night"] .count-row { background: linear-gradient(180deg, #2b2440, #241e36); }
+html[data-theme="night"] .count-choice { background: linear-gradient(180deg, #342a4c, #2a223e); color: #e2d5fa; box-shadow: 0 4px 0 #1a1428, inset 0 0 0 2px #5a4a80; }
+html[data-theme="night"] .count-choice.right { background: linear-gradient(180deg, #24402e, #1c3324); color: #bff0cc; }
+html[data-theme="night"] .count-fb.good { color: #9fe6b4; }
+html[data-theme="night"] .count-fb.again { color: #ffcf8a; }
