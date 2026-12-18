@@ -1698,3 +1698,41 @@ html[data-theme="night"] .count-choice { background: linear-gradient(180deg, #34
 html[data-theme="night"] .count-choice.right { background: linear-gradient(180deg, #24402e, #1c3324); color: #bff0cc; }
 html[data-theme="night"] .count-fb.good { color: #9fe6b4; }
 html[data-theme="night"] .count-fb.again { color: #ffcf8a; }
+/* 🧩 Odd one out */
+.odd-btn { display: inline-flex; align-items: center; gap: 5px; padding: 7px 13px 7px 10px; min-height: 40px; border-radius: 99px; background: linear-gradient(180deg, #f4fff1, #dcf6d4); color: #2f7a3a; box-shadow: 0 3px 0 #b3e2a6, inset 0 0 0 2px #c8eebd; font-weight: 800; }
+.odd-btn:focus-visible { outline: 3px solid #7cc96b; outline-offset: 2px; }
+.odd-sheet { text-align: center; position: relative; }
+.odd-stars { font-size: 22px; letter-spacing: 3px; margin: 2px 0 6px; color: #f2b632; }
+.odd-q { font-weight: 800; font-size: 19px; margin: 4px 0 10px; }
+.odd-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 8px; border-radius: 18px; background: linear-gradient(180deg, #f6fff3, #eafbe4); }
+.odd-friend { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 96px; padding: 6px 2px; border: 0; border-radius: 16px; background: #fff; box-shadow: 0 3px 0 #d5ecce, inset 0 0 0 2px #e3f4dd; cursor: pointer; font: inherit; color: inherit; }
+.odd-friend:focus-visible { outline: 3px solid #7cc96b; outline-offset: 2px; }
+.odd-art { display: block; width: 60px; height: 60px; }
+.odd-art .ef-svg { width: 100%; height: 100%; }
+.odd-name { font-size: 12px; font-weight: 800; line-height: 1.15; max-width: 100%; overflow-wrap: anywhere; }
+.odd-tag { position: absolute; top: -6px; right: -4px; min-width: 24px; height: 24px; padding: 0 4px; border-radius: 99px; background: #e7f7ff; font-size: 14px; line-height: 24px; opacity: 0; transform: scale(.4); transition: opacity .2s, transform .2s; }
+.odd-friend.hinted .odd-tag { opacity: 1; transform: scale(1); }
+.odd-friend.right { background: linear-gradient(180deg, #fffbe6, #ffefb3); box-shadow: 0 3px 0 #f1d38e, inset 0 0 0 3px #ffd36e; animation: oddPop .5s ease-out; }
+.odd-friend.wrong { opacity: .55; animation: oddShake .35s ease-out; }
+.odd-friend:disabled { cursor: default; }
+@keyframes oddPop { 0% { transform: scale(1); } 40% { transform: scale(1.12); } 100% { transform: scale(1); } }
+@keyframes oddShake { 0%, 100% { transform: translateX(0); } 30% { transform: translateX(-4px); } 60% { transform: translateX(4px); } }
+.odd-fb { min-height: 28px; font-weight: 800; margin: 8px 0 6px; }
+.odd-fb.good { color: #237a43; }
+.odd-fb.again { color: #b8641a; }
+.odd-jp { font-size: 20px; margin-left: 4px; }
+.odd-next { min-height: 44px; }
+@media (max-width: 420px) {
+  .odd-btn, .count-btn { padding: 0; width: 44px; min-height: 44px; justify-content: center; font-size: 18px; }
+  .odd-lbl, .count-lbl { display: none; }
+}
+@media (max-width: 380px) { .odd-art { width: 46px; height: 46px; } .odd-grid { gap: 5px; padding: 6px; } .odd-friend { min-height: 84px; } .odd-name { font-size: 11px; } }
+html.calm .odd-friend.right, html.calm .odd-friend.wrong { animation: none; }
+@media (prefers-reduced-motion: reduce) { .odd-friend.right, .odd-friend.wrong { animation: none; } .odd-tag { transition: none; } }
+html[data-theme="night"] .odd-btn { background: linear-gradient(180deg, #24402e, #1c3324); color: #bff0cc; box-shadow: 0 3px 0 #10241a, inset 0 0 0 2px #3f7a52; }
+html[data-theme="night"] .odd-grid { background: linear-gradient(180deg, #243a2c, #1d3024); }
+html[data-theme="night"] .odd-friend { background: #2c2440; color: #efe7ff; box-shadow: 0 3px 0 #1a1428, inset 0 0 0 2px #5a4a80; }
+html[data-theme="night"] .odd-friend.right { background: linear-gradient(180deg, #4a3e1c, #3a3016); box-shadow: 0 3px 0 #211934, inset 0 0 0 3px #c9a23e; }
+html[data-theme="night"] .odd-tag { background: #23384a; }
+html[data-theme="night"] .odd-fb.good { color: #9fe6b4; }
+html[data-theme="night"] .odd-fb.again { color: #ffcf8a; }
