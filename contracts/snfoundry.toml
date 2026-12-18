@@ -1,0 +1,13 @@
+# Starknet Foundry (sncast) profiles for Element Friends.
+# Docs: https://foundry-rs.github.io/starknet-foundry/projects/configuration.html
+# Usage: sncast --profile sepolia <command>   (deploy.sh passes --network / --url explicitly instead)
+
+[sncast.sepolia]
+url = "https://starknet-sepolia.drpc.org"   # any Sepolia JSON-RPC v0.10 endpoint
+account = "ef-deployer"                      # created with: sncast account create --network sepolia --name ef-deployer
+block-explorer = "Voyager"
+show-explorer-links = true
+wait-params = { timeout = 300, retry-interval = 5 }
+
+[sncast.devnet]
+url = "http://127.0.0.1:5050"

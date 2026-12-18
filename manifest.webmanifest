@@ -1,7 +1,7 @@
 {
   "name": "Element Friends",
   "short_name": "Elements",
-  "description": "A super cute element-combining game. Mix Water, Fire, Earth and Air to discover 152 kawaii friends!",
+  "description": "A super cute element-combining game. Mix Water, Fire, Earth and Air to discover 216 kawaii friends!",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

@@ -205,8 +205,9 @@ html.calm .recipe-row .pair-btn { transition: none; transform: none !important; 
 
 /* reveal */
 .reveal { background: rgba(255, 190, 220, .5); }
-.reveal-card { position: relative; background: #fffafd; border-radius: 34px; width: min(380px, 100%); padding: 22px 22px 24px; text-align: center; overflow: hidden; box-shadow: 0 20px 60px rgba(255, 110, 170, .35); animation: rise .45s cubic-bezier(.3, 1.6, .5, 1); }
+.reveal-card { position: relative; background: #fffafd; border-radius: 34px; width: min(380px, 100%); max-height: 100%; padding: 22px 22px 24px; text-align: center; overflow: hidden; box-shadow: 0 20px 60px rgba(255, 110, 170, .35); animation: rise .45s cubic-bezier(.3, 1.6, .5, 1); display: flex; flex-direction: column; }
 .reveal-card > * { position: relative; }
+.reveal-scroll { min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
 .rays { position: absolute !important; left: 50%; top: 40%; width: 700px; height: 700px; margin: -350px 0 0 -350px; background: repeating-conic-gradient(#ffeaf4 0 10deg, #fff7d9 10deg 20deg); border-radius: 50%; animation: spin2 14s linear infinite; opacity: .8; }
 @keyframes spin2 { to { transform: rotate(360deg); } }
 .reveal-kicker { margin: 0; font-weight: 800; color: #ff6fa5; letter-spacing: 1px; text-transform: uppercase; font-size: 14px; }
@@ -238,6 +239,7 @@ html.calm .recipe-row .pair-btn { transition: none; transform: none !important; 
 .undo-bar[hidden] { display: none; }
 .undo-bar.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
 body:has(.modal:not([hidden])) .undo-bar { opacity: 0; pointer-events: none; } /* never cover an open sheet (e.g. Reset in Settings) */
+body:has(.modal:not([hidden])) .toast { z-index: 190; } /* keep achievement toasts behind a sheet, so Yay stays visible */
 .undo-bar .undo-btn { background: #fff; color: #7a3f8f; border-radius: 16px; padding: 8px 14px; min-height: 40px; font-weight: 800; }
 .undo-bar .undo-btn:hover { background: #ffe3f1; }
 .undo-bar .undo-btn:active { transform: scale(.94); }
@@ -290,7 +292,7 @@ body:has(.modal:not([hidden])) .undo-bar { opacity: 0; pointer-events: none; } /
   .ef-svg .ef-bob, .board-deco span, .rays { animation: none !important; }
 }
 
-.reveal-actions { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.reveal-actions { flex: none; display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .small { font-size: 12px; }
 
 /* ---------- daily friend quest ---------- */
@@ -1490,11 +1492,12 @@ html.calm .picnic.pop { animation: none; }
 html[data-theme="night"] .picnic { background: linear-gradient(180deg, #4a3428, #3a2820); border-color: #e0a070; color: #ffd8b8; box-shadow: 0 5px 0 #6a4030, var(--shadow); }
 html[data-theme="night"] .picnic small { color: #f0c8a8; }
 @media (max-width: 760px), (orientation: portrait) and (max-width: 900px) {
-  .picnic { left: auto; right: 8px; bottom: 10px; transform: none; max-width: calc(100% - 128px); padding: 8px 12px; }
-  .picnic.pop { animation-name: picnicInSide; }
+  /* Above Echo, Which way? and Balloons (they occupy the bottom ~110px). The old bottom-right spot covered Balloons. */
+  .picnic { left: 50%; right: auto; bottom: 120px; transform: translateX(-50%); max-width: calc(100% - 24px); padding: 8px 12px; }
   .picnic b { font-size: 15px; }
 }
-@keyframes picnicInSide { 0% { transform: scale(.9); } 100% { transform: none; } }
+/* Round icon buttons sit in the side columns; keep the banner in the middle so it misses Hide and seek. */
+.board.compact .picnic { max-width: calc(100% - 128px); }
 @media (prefers-reduced-motion: reduce) { .picnic.pop { animation: none; } }
 
 /* ---------- 📝 Picnic notes ---------- */
