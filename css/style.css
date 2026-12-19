@@ -1736,3 +1736,13 @@ html[data-theme="night"] .odd-friend.right { background: linear-gradient(180deg,
 html[data-theme="night"] .odd-tag { background: #23384a; }
 html[data-theme="night"] .odd-fb.good { color: #9fe6b4; }
 html[data-theme="night"] .odd-fb.again { color: #ffcf8a; }
+
+/* 🔤 Letter hunt */
+.letter-btn { background: linear-gradient(180deg, #fff4fb, #ffdff0); color: #a4366e; box-shadow: 0 3px 0 #f2b6d4, inset 0 0 0 2px #ffcbe4; }
+.let-big { font-size: 64px; font-weight: 900; line-height: 1; color: #e0518f; margin: 0 0 2px; text-shadow: 0 3px 0 #ffd3e6; }
+.let-big small { font-size: 40px; margin-left: 6px; color: #f08bb6; }
+.let-hl { color: #e0518f; font-size: 1.15em; }
+html[data-theme="night"] .letter-btn { background: linear-gradient(180deg, #45243a, #33192b); color: #ffc6e2; box-shadow: 0 3px 0 #22101c, inset 0 0 0 2px #7a3f62; }
+html[data-theme="night"] .let-big { color: #ff9cc8; text-shadow: 0 3px 0 #4a2238; }
+html[data-theme="night"] .let-hl { color: #ff9cc8; }
+
