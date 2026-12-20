@@ -29,7 +29,7 @@
       '<button class="btn icon close" type="button" data-let-close aria-label="Close Letter hunt"><span aria-hidden="true">✕</span></button>' +
       '<h2 id="letTitle">🔤 Letter hunt!</h2>' +
       '<p class="odd-stars" id="letStars" aria-live="polite"></p>' +
-      '<div class="let-big" id="letBig" aria-hidden="true"></div>' +
+      '<button type="button" class="let-big" id="letBig" title="Tap to hear the letter 🔊"></button>' +
       '<p class="odd-q" id="letQ"></p>' +
       '<div class="odd-grid" id="letGrid" role="group" aria-label="Four friends"></div>' +
       '<p class="odd-fb" id="letFb" role="status" aria-live="polite"></p>' +
@@ -38,6 +38,7 @@
     btn.addEventListener('click', open);
     modal.addEventListener('click', ev => { if (ev.target === modal || ev.target.closest('[data-let-close]')) close(); });
     modal.addEventListener('keydown', ev => { if (ev.key === 'Escape') { ev.stopPropagation(); close(); } });
+    $('#letBig').addEventListener('click', () => say());
     $('#letNext').addEventListener('click', () => { if (done) start(); else next(); });
     return true;
   }
@@ -59,6 +60,7 @@
     const r = makeRound(); if (!r) return;
     round++; answered = false; done = false; letter = r.letter; items = r.items; ans = r.ans; last = letter;
     $('#letBig').innerHTML = letter + '<small>' + letter.toLowerCase() + '</small>';
+    $('#letBig').setAttribute('aria-label', 'Letter ' + letter + '. Tap to hear it');
     $('#letQ').textContent = 'Who starts with ' + letter + '?';
     const grid = $('#letGrid'); grid.innerHTML = '';
     grid.style.gridTemplateColumns = 'repeat(' + items.length + ', minmax(0, 1fr))';
@@ -75,6 +77,17 @@
     paintStars();
     try { G.ui.announce('Round ' + round + '. Who starts with ' + letter + '?'); } catch (e) { /* ignore */ }
     emit({ type: 'round', letter, items: items.slice(), ans });
+  }
+  /* 🔊 Tap the big letter to hear it said out loud (English voice, quiet when the game is muted). */
+  function say() {
+    try {
+      if (!letter || (G.state && G.state.muted) || !window.speechSynthesis || !window.SpeechSynthesisUtterance) return false;
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(letter); u.lang = 'en-US'; u.rate = 0.85; u.pitch = 1.2;
+      speechSynthesis.speak(u);
+      const b = $('#letBig'); b.classList.remove('saying'); void b.offsetWidth; b.classList.add('saying');
+      emit({ type: 'say', letter }); return true;
+    } catch (e) { return false; }
   }
   function hl(name) { return '<b class="let-hl">' + name.charAt(0) + '</b>' + name.slice(1); }
   function answer(i) {
@@ -115,7 +128,7 @@
   function init() {
     G = window.EF_GAME; if (!G || !document.getElementById('btnSurprise')) return;
     if (!build()) return;
-    window.EF_LETTERS = { open, close, start, answer, ans: () => ans, letter: () => letter, items: () => items.slice(), first,
+    window.EF_LETTERS = { open, close, start, answer, ans: () => ans, say, letter: () => letter, items: () => items.slice(), first,
       stars: () => stars, round: () => round, done: () => done, isOpen: () => !!modal && !modal.hidden, goal: GOAL };
   }
   if (window.EF_GAME) init(); else document.addEventListener('ef:ready', init, { once: true });
