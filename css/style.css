@@ -1723,7 +1723,7 @@ html[data-theme="night"] .count-fb.again { color: #ffcf8a; }
 .odd-jp { font-size: 20px; margin-left: 4px; }
 .odd-next { min-height: 44px; }
 @media (max-width: 420px) {
-  .odd-btn, .count-btn { padding: 0; width: 44px; min-height: 44px; justify-content: center; font-size: 18px; }
+  .odd-btn, .count-btn { padding: 0; width: 44px; min-width: 44px; min-height: 44px; justify-content: center; font-size: 18px; }
   .odd-lbl, .count-lbl { display: none; }
 }
 @media (max-width: 380px) { .odd-art { width: 46px; height: 46px; } .odd-grid { gap: 5px; padding: 6px; } .odd-friend { min-height: 84px; } .odd-name { font-size: 11px; } }
@@ -1752,3 +1752,19 @@ html[data-theme="night"] .letter-btn { background: linear-gradient(180deg, #4524
 html[data-theme="night"] .let-big { color: #ff9cc8; text-shadow: 0 3px 0 #4a2238; }
 html[data-theme="night"] .let-hl { color: #ff9cc8; }
 
+
+/* 🎨 Colour hunt */
+.colour-btn { background: linear-gradient(180deg, #f3fbff, #dff1ff); color: #2d6aa0; box-shadow: 0 3px 0 #b6d8f2, inset 0 0 0 2px #cbe6ff; }
+.col-splat { width: 92px; height: 72px; margin: 2px auto 4px; background: var(--splat, #ccc); border-radius: 48% 52% 44% 56% / 58% 46% 54% 42%; box-shadow: inset 0 -6px 0 rgba(0,0,0,.12), 0 0 0 3px rgba(0,0,0,.08); position: relative; animation: colBlob .45s ease-out; }
+.col-splat::before, .col-splat::after { content: ""; position: absolute; background: inherit; border-radius: 50%; box-shadow: inset 0 -3px 0 rgba(0,0,0,.12); }
+.col-splat::before { width: 18px; height: 18px; right: -16px; top: 6px; }
+.col-splat::after { width: 12px; height: 12px; left: -12px; bottom: 6px; }
+@keyframes colBlob { 0% { transform: scale(.6); } 70% { transform: scale(1.08); } 100% { transform: scale(1); } }
+.col-word { display: inline-block; padding: 0 8px; border-radius: 10px; background: var(--cw); color: #3a2a3a; box-shadow: inset 0 0 0 2px rgba(0,0,0,.15); text-shadow: 0 1px 0 rgba(255,255,255,.6); }
+.col-jp { font-size: 18px; margin-left: 4px; color: #7a6a8a; }
+html.calm .col-splat { animation: none; }
+@media (prefers-reduced-motion: reduce) { .col-splat { animation: none; } }
+html[data-theme="night"] .colour-btn { background: linear-gradient(180deg, #1f3448, #172838); color: #bfe2ff; box-shadow: 0 3px 0 #0e1a26, inset 0 0 0 2px #3d6a90; }
+html[data-theme="night"] .col-jp { color: #d8c8f0; }
+
+@media (max-width: 420px) { #bookTitle ~ .sheet-head-actions, .sheet-head:has(#btnColours) { flex-wrap: wrap; } .sheet-head:has(#btnColours) .sheet-head-actions { flex-wrap: wrap; justify-content: flex-end; row-gap: 6px; } }
