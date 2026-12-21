@@ -1476,7 +1476,7 @@ html[data-theme="night"] .mail-paper.december { background: #3a2c28; border-colo
 html[data-theme="night"] .mail-heart:disabled { background: #5a3868; color: #ffd0e8; }
 @media (max-width: 760px), (orientation: portrait) and (max-width: 900px) {
   .mail-btn { left: 8px; top: 60px; padding: 6px 12px 6px 8px; font-size: 14px; }
-  .mail-art { width: 96px; height: 96px; }
+  .mail-art { width: 96px; height: 96px; display: block; }
 }
 @media (prefers-reduced-motion: reduce) { .mail-btn { animation: none; } }
 
@@ -1768,3 +1768,17 @@ html[data-theme="night"] .colour-btn { background: linear-gradient(180deg, #1f34
 html[data-theme="night"] .col-jp { color: #d8c8f0; }
 
 @media (max-width: 420px) { #bookTitle ~ .sheet-head-actions, .sheet-head:has(#btnColours) { flex-wrap: wrap; } .sheet-head:has(#btnColours) .sheet-head-actions { flex-wrap: wrap; justify-content: flex-end; row-gap: 6px; } }
+
+/* 🧺 Sort it! */
+.sort-friend { display: flex; flex-direction: column; align-items: center; margin: 4px auto 8px; min-height: 110px; animation: colBlob .45s ease-out; }
+.sort-friend .odd-art { width: 96px; height: 96px; display: block; }
+.sort-friend .odd-name { font-weight: 800; }
+.sort-baskets { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.sort-basket { min-height: 88px; border-radius: 22px; border: 3px dashed rgba(0,0,0,.15); display: flex; flex-direction: column; align-items: center; justify-content: center; font: inherit; color: #3b2b44; cursor: pointer; padding: 6px; }
+.sort-basket.hot { background: #ffe1d6; }
+.sort-basket.cold { background: #dff2ff; }
+.sort-basket:active { transform: scale(.96); }
+.sort-basket .sb-e { font-size: 30px; }
+.sort-basket .sb-got { color: #ff7aa8; letter-spacing: 2px; min-height: 1em; }
+html.calm .sort-friend { animation: none; }
+@media (prefers-reduced-motion: reduce) { .sort-friend { animation: none; } }
