@@ -1782,3 +1782,18 @@ html[data-theme="night"] .col-jp { color: #d8c8f0; }
 .sort-basket .sb-got { color: #ff7aa8; letter-spacing: 2px; min-height: 1em; }
 html.calm .sort-friend { animation: none; }
 @media (prefers-reduced-motion: reduce) { .sort-friend { animation: none; } }
+
+/* 🎵 Friend Echo */
+.fe-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 10px 0; }
+@media (min-width: 560px) { .fe-row { grid-template-columns: repeat(4, 1fr); } }
+.fe-friend { position: relative; min-height: 96px; border: 0; border-radius: 22px; background: #fff; box-shadow: 0 4px 0 var(--fe), inset 0 0 0 4px var(--fe); cursor: pointer; transition: transform .15s, background .15s; display: flex; align-items: center; justify-content: center; }
+.fe-friend .odd-art svg, .fe-friend .odd-art img { width: 64px; height: 64px; }
+.fe-friend .fe-note { position: absolute; top: 4px; right: 10px; color: var(--fe); font-size: 20px; font-weight: 900; }
+.fe-friend.lit { background: var(--fe); transform: scale(1.08); }
+.fe-acts { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.fe-again { min-height: 44px; }
+html[data-theme="night"] .fe-friend { background: #2f2648; }
+html[data-theme="night"] .fe-friend.lit { background: var(--fe); }
+@media (prefers-reduced-motion: reduce) { .fe-friend.lit { transform: none; } }
+html.calm .fe-friend.lit { transform: none; }
+
