@@ -1832,3 +1832,31 @@ html.calm .tr-friend.cheer { transform: translate(-50%, -50%); }
 html[data-theme="night"] .tw-stage { background: linear-gradient(180deg, #2a2344, #332a52 70%, #2b3a3a); box-shadow: inset 0 0 0 3px #5b4a8a; }
 @media (prefers-reduced-motion: reduce) { .tw-piece { animation: none; } .tw-stage.tw-win .tw-piece { animation: none; } }
 html.calm .tw-piece { animation: none; }
+
+/* 🔮 What will they make? (Mix guess) */
+.mg-pair { display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; margin: 4px auto; padding: 8px; border-radius: 18px; background: linear-gradient(180deg, #f4efff, #fff0f8); }
+.mg-friend { display: inline-flex; flex-direction: column; align-items: center; min-width: 64px; }
+.mg-art { display: block; width: 60px; height: 56px; }
+.mg-art svg, .mg-art img { width: 60px; height: 56px; }
+.mg-plus, .mg-eq { font-size: 22px; font-weight: 700; color: #b07ad6; }
+.mg-nm { font-size: 13px; font-weight: 600; }
+.mg-jp { font-size: 12px; color: #8a6bb5; }
+.mg-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 8px; border-radius: 18px; background: linear-gradient(180deg, #f6fff3, #eafbe4); }
+.mg-choice { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 104px; padding: 8px 2px 6px; border: 0; border-radius: 16px; background: #fff; box-shadow: 0 3px 0 #d5ecce, inset 0 0 0 2px #e3f4dd; cursor: pointer; font: inherit; color: inherit; }
+.mg-choice:focus-visible { outline: 3px solid #b07ad6; outline-offset: 2px; }
+.mg-num { position: absolute; top: 4px; left: 6px; font-size: 11px; color: #9bbf90; }
+.mg-choice.right { background: linear-gradient(180deg, #fffbe6, #ffefb3); box-shadow: 0 3px 0 #f1d38e, inset 0 0 0 3px #ffd36e; animation: oddPop .5s ease-out; }
+.mg-choice.wrong { opacity: .55; animation: oddShake .35s ease-out; }
+.mg-choice:disabled { cursor: default; }
+.mg-friend.mg-a .mg-art, .mg-friend.mg-b .mg-art { animation: mgBob 2.4s ease-in-out infinite; }
+@keyframes mgBob { 50% { transform: translateY(-4px); } }
+@media (max-width: 380px) { .mg-art { width: 50px; height: 48px; } .mg-art svg, .mg-art img { width: 50px; height: 48px; } .mg-choices { gap: 5px; padding: 6px; } .mg-choice { min-height: 92px; } .mg-nm { font-size: 12px; } }
+html[data-theme="night"] .mg-pair { background: linear-gradient(180deg, #2e2650, #3a2a4e); }
+html[data-theme="night"] .mg-choices { background: linear-gradient(180deg, #26324a, #2a3a36); }
+html[data-theme="night"] .mg-choice { background: #3a3358; box-shadow: 0 3px 0 #241f3a, inset 0 0 0 2px #554a80; }
+html[data-theme="night"] .mg-choice.right { background: linear-gradient(180deg, #5a4d2a, #6b5a2e); }
+html[data-theme="night"] .mg-jp { color: #c9b6ee; }
+@media (prefers-reduced-motion: reduce) { .mg-choice.right, .mg-choice.wrong, .mg-friend .mg-art { animation: none !important; } }
+html.calm .mg-choice.right, html.calm .mg-choice.wrong, html.calm .mg-friend .mg-art { animation: none !important; }
+/* 🔮 Mix guess adds one more Collection button: let the header buttons wrap on wider screens too, so 🎲 Surprise stays on screen */
+@media (min-width: 421px) { .sheet-head:has(#btnMixGuess) { flex-wrap: wrap; row-gap: 6px; } .sheet-head:has(#btnMixGuess) .sheet-head-actions { flex-wrap: wrap; justify-content: flex-end; row-gap: 6px; max-width: 100%; } }
